@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaWRT Rescue</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root {
+	color-scheme: light dark;
+	--bg: oklch(0.965 0.003 255);
+	--surface: oklch(1 0 0);
+	--line: oklch(0.905 0.005 255);
+	--fill: oklch(0.55 0.012 255 / 0.12);
+	--ink: oklch(0.21 0.005 255);
+	--ink-2: oklch(0.42 0.008 255);
+	--accent: oklch(0.55 0.200 257);
+	--accent-tint: oklch(0.55 0.200 257 / 0.12);
+	--crimson: oklch(0.52 0.200 22);
+	--crimson-hover: oklch(0.46 0.190 22);
+	--ok: oklch(0.50 0.130 150);
+	--ok-tint: oklch(0.60 0.150 150 / 0.12);
+	--warn: oklch(0.52 0.120 70);
+	--warn-tint: oklch(0.80 0.150 82 / 0.22);
+	--err: oklch(0.53 0.190 30);
+	--err-tint: oklch(0.60 0.200 30 / 0.10);
+	--glass: oklch(0.99 0.002 255 / 0.72);
+	--shadow-sm: 0 1px 2px oklch(0.2 0.02 255 / 0.10), 0 0 0 0.5px oklch(0.2 0.02 255 / 0.06);
+	--font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: oklch(0.17 0.004 255);
+		--surface: oklch(0.225 0.005 255);
+		--line: oklch(0.32 0.006 255);
+		--fill: oklch(0.75 0.01 255 / 0.14);
+		--ink: oklch(0.95 0.003 255);
+		--ink-2: oklch(0.74 0.008 255);
+		--accent: oklch(0.68 0.170 257);
+		--accent-tint: oklch(0.68 0.170 257 / 0.18);
+		--crimson: oklch(0.58 0.200 22);
+		--crimson-hover: oklch(0.64 0.200 22);
+		--ok: oklch(0.74 0.150 150);
+		--ok-tint: oklch(0.70 0.150 150 / 0.16);
+		--warn: oklch(0.80 0.130 80);
+		--warn-tint: oklch(0.80 0.150 82 / 0.16);
+		--err: oklch(0.72 0.170 28);
+		--err-tint: oklch(0.65 0.200 30 / 0.16);
+		--glass: oklch(0.2 0.004 255 / 0.72);
+		--shadow-sm: 0 0 0 0.5px oklch(1 0 0 / 0.08);
+	}
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: var(--glass); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); border-bottom: 0.5px solid var(--line); }
+header svg { display: block; }
+header .title { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+header .ver { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
+h1 { font-size: 26px; letter-spacing: -0.02em; margin: 8px 0 0; }
+.lede { color: var(--ink-2); margin: 4px 0 0; max-width: 60ch; }
+.panel { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 18px 20px; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); margin: 0 0 12px; font-weight: 600; }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+ol.steps b { font-weight: 600; }
+.row { display: grid; grid-template-columns: 130px 1fr; gap: 10px 14px; align-items: center; }
+.row + .row { margin-top: 12px; }
+label.k { color: var(--ink-2); }
+.drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; color: var(--ink-2); transition: border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-tint); }
+.drop strong { color: var(--ink); display: block; word-break: break-all; }
+select, input[type=range] { width: 100%; }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; height: 32px; padding: 0 10px; }
+select:focus-visible, button:focus-visible, .drop:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.55 0.2 257 / 0.4); }
+input[type=range] { accent-color: var(--accent); }
+.hint { color: var(--ink-2); font-size: 12.5px; }
+.actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; height: 34px; padding: 0 18px; cursor: pointer; background: var(--fill); color: var(--ink); }
+button.primary { background: var(--crimson); color: #fff; }
+button.primary:hover { background: var(--crimson-hover); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.link { background: none; color: var(--accent); padding: 0 4px; height: auto; font-weight: 500; }
+.note { border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.note.warn { background: var(--warn-tint); }
+.note.err { background: var(--err-tint); }
+.note.ok { background: var(--ok-tint); }
+.bar { height: 8px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--ink-2); }
+.live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .live { animation: none; } }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 0.5px solid var(--line); }
+th { color: var(--ink-2); font-weight: 500; font-size: 12.5px; }
+td.mono { font-family: var(--mono); font-size: 13px; }
+.pill { border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+.pill.done { background: var(--ok-tint); color: var(--ok); }
+.pill.busy { background: var(--accent-tint); color: var(--accent); }
+.empty { color: var(--ink-2); padding: 6px 0; }
+footer { text-align: center; color: var(--ink-2); font-size: 12px; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; gap: 6px; } header { padding: 10px 16px; } }
+</style>
+</head>
+<body>
+<header>
+	<svg viewBox="0 0 66 66" width="26" height="26" aria-hidden="true"><path d="M51 12C45 30 39 50 24 50 14 50 9 42 9 33 9 22 16 14 27 14 39 14 45 34 52 47" fill="none" stroke="var(--crimson)" stroke-width="12" stroke-linecap="round"/><circle cx="57" cy="55" r="8" fill="var(--accent)"/></svg>
+	<svg viewBox="0 0 237 52" height="18" aria-label="AlphaWRT" role="img"><g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--ink)"><path d="M3.5 36.75 12.5 3.25 21.5 36.75M7 26H18M31 3.25V36.75M42 13.25V48.75M76 3.25V36.75M76 23C76 16.5 80 13.25 85 13.25 90 13.25 94 16.5 94 22V36.75M128.5 13.25V36.75"/><circle cx="53.75" cy="25" r="11.75"/><circle cx="116.75" cy="25" r="11.75"/></g><path stroke="var(--crimson)" d="M141 3.25 147.5 36.75 155 12 162.5 36.75 169 3.25M180 36.75V3.25H190C196.5 3.25 200 7 200 12.5 200 18 196.5 21.75 190 21.75H180M191 21.75 201 36.75M209 3.25H233M221 3.25V36.75"/></g></svg>
+	<span class="title">Rescue</span>
+	<span class="ver" id="ver"></span>
+</header>
+<main>
+	<div>
+		<h1>Reflash a Skyworth router</h1>
+		<p class="lede">Sends firmware to the router's bootloader over your network cable, the way Skyworth's multicast upgrade does. Works when the router won't boot, or is back on stock firmware.</p>
+	</div>
+
+	<section class="panel">
+		<h2>How it works</h2>
+		<ol class="steps">
+			<li>Turn the router <b>off</b>. Connect your computer to one of its <b>LAN</b> ports, by cable. A small switch in between is best: it keeps your link up while the router restarts.</li>
+			<li>Choose the firmware and the network port below, then press <b>Start sending</b>.</li>
+			<li>Turn the router <b>on</b>. Its bootloader picks up the firmware within a few seconds and its lights change.</li>
+			<li>Wait. When the router reports <b>Flashed</b> (or its lights settle), press Stop, then turn the router off and on.</li>
+		</ol>
+	</section>
+
+	<section class="panel">
+		<h2>Firmware and port</h2>
+		<div class="row">
+			<label class="k" for="file">Firmware</label>
+			<div>
+				<div class="drop" id="drop" tabindex="0" role="button" aria-describedby="fhint"><strong id="fname">Choose a file, or drop it here</strong><span id="fsize"></span></div>
+				<input type="file" id="file" hidden>
+				<div class="hint" id="fhint">GN630V: <code>alphawrt-…-tclinux-factory.bin</code>, or the stock <code>tclinux.bin</code>. Not the sysupgrade file.</div>
+			</div>
+		</div>
+		<div class="row">
+			<label class="k" for="port">Network port</label>
+			<div>
+				<select id="port"></select>
+				<div class="hint" id="phint"></div>
+			</div>
+		</div>
+		<details class="row" style="display:block">
+			<summary class="hint" style="cursor:pointer">Speed</summary>
+			<div class="row" style="margin-top:10px">
+				<label class="k" for="gap">Gap between packets</label>
+				<div>
+					<input type="range" id="gap" min="0.5" max="10" step="0.5" value="2">
+					<div class="hint"><span id="gapv">2 ms</span>. A lost packet makes the router start over, so go slower if it never finishes. 2 ms is Skyworth's default.</div>
+				</div>
+			</div>
+		</details>
+		<div class="note warn" id="warn" hidden style="margin-top:14px"></div>
+		<div class="note err" id="err" hidden style="margin-top:14px"></div>
+		<div class="actions">
+			<button class="primary" id="start" disabled>Start sending</button>
+			<button id="stop" hidden>Stop</button>
+		</div>
+	</section>
+
+	<section class="panel" id="status" hidden>
+		<h2><span class="live" id="live"></span><span id="stitle">Sending</span></h2>
+		<div class="bar"><div id="bar"></div></div>
+		<div class="stats">
+			<div><span>Round</span> <b id="pass">0</b></div>
+			<div><span>Block</span> <b id="block">0</b> / <b id="blocks">0</b></div>
+			<div><span>Time</span> <b id="elapsed">0:00</b></div>
+		</div>
+		<div class="note warn" id="link" hidden style="margin-top:12px"></div>
+		<p class="hint" style="margin:12px 0 0">The firmware goes round and round until you stop it, so a router turned on at any moment still gets a complete copy.</p>
+	</section>
+
+	<section class="panel">
+		<h2>Routers</h2>
+		<div class="note ok" id="donemsg" hidden style="margin-bottom:12px">Flashed. Press Stop, then turn the router off and on. The first boot takes a few minutes.</div>
+		<div class="note warn" id="listen" hidden style="margin-bottom:12px"></div>
+		<table id="boxes" hidden><thead><tr><th>MAC address</th><th>IP</th><th>Status</th></tr></thead><tbody></tbody></table>
+		<div class="empty" id="noboxes">No router has answered yet. Routers appear here when their bootloader reports back.</div>
+	</section>
+
+	<footer>AlphaWRT Rescue. Free software (GPL-2.0). Not made by or affiliated with Skyworth.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let file = null, running = false;
+const api = (path, opts = {}) => fetch(path, { ...opts, headers: { 'X-AlphaWRT': '1', ...(opts.headers || {}) } })
+	.then(async r => { if (!r.ok) throw new Error((await r.text()).trim()); return r.json(); });
+const mib = n => (n / 1048576).toFixed(1) + ' MiB';
+
+function pickFile(f) {
+	if (!f) return;
+	file = f;
+	$('fname').textContent = f.name;
+	$('fsize').textContent = mib(f.size);
+	sync();
+}
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('file').onchange = e => pickFile(e.target.files[0]);
+['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => pickFile(e.dataTransfer.files[0]));
+$('gap').oninput = () => $('gapv').textContent = $('gap').value + ' ms';
+$('port').onchange = () => { localStorage.setItem('port', $('port').value); sync(); };
+
+function sync() { $('start').disabled = running || !file || !$('port').value; }
+
+$('start').onclick = async () => {
+	$('err').hidden = true;
+	$('start').disabled = true;
+	const q = new URLSearchParams({ name: file.name, port: $('port').value, gap: $('gap').value });
+	try { await api('/api/start?' + q, { method: 'POST', body: file }); }
+	catch (e) { $('err').textContent = e.message; $('err').hidden = false; }
+	refresh();
+};
+$('stop').onclick = async () => { await api('/api/stop', { method: 'POST' }); refresh(); };
+
+let portsKey = '';
+function showPorts(ports) {
+	const key = JSON.stringify(ports);
+	if (key === portsKey) return;
+	portsKey = key;
+	const sel = $('port'), cur = sel.value || localStorage.getItem('port');
+	sel.innerHTML = '';
+	for (const p of ports) {
+		const o = new Option(`${p.name}  ·  ${p.ip}${p.up ? '' : '  ·  no link'}`, p.name);
+		sel.add(o);
+	}
+	if (ports.some(p => p.name === cur)) sel.value = cur;
+	$('phint').textContent = ports.length ? 'The wired port your router is plugged into. Wi-Fi won\'t work.' : 'No network port with an IPv4 address. Plug in the cable, or give the port an address such as 192.168.1.2.';
+	sync();
+}
+
+async function refresh() {
+	let d;
+	try { d = await api('/api/state'); } catch { return; }
+	const s = d.state;
+	$('ver').textContent = d.version;
+	showPorts(d.ports || []);
+	running = s.running;
+	$('stop').hidden = !running;
+	$('start').textContent = running ? 'Restart sending' : 'Start sending';
+	sync();
+	if (running) $('start').disabled = !file;
+	$('warn').textContent = s.warning; $('warn').hidden = !s.warning;
+	$('status').hidden = !s.file;
+	$('stitle').textContent = running ? `Sending ${s.file} on ${s.iface}` : `Stopped: ${s.file}`;
+	$('live').hidden = !running;
+	$('pass').textContent = s.pass;
+	$('block').textContent = s.block;
+	$('blocks').textContent = s.blocks;
+	$('bar').style.transform = `scaleX(${s.blocks ? s.block / s.blocks : 0})`;
+	if (s.started) { const t = running ? Math.floor(Date.now() / 1000 - s.started) : null; if (t !== null) $('elapsed').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+	$('link').textContent = s.link; $('link').hidden = !s.link || !running;
+	$('listen').textContent = s.listen; $('listen').hidden = !s.listen;
+	const boxes = s.boxes || [];
+	$('boxes').hidden = !boxes.length; $('noboxes').hidden = !!boxes.length;
+	$('donemsg').hidden = !boxes.some(b => b.done);
+	const tb = $('boxes').tBodies[0];
+	tb.innerHTML = '';
+	for (const b of boxes) {
+		const r = tb.insertRow();
+		r.insertCell().textContent = b.mac; r.cells[0].className = 'mono';
+		r.insertCell().textContent = b.ip; r.cells[1].className = 'mono';
+		const pill = document.createElement('span');
+		pill.className = 'pill ' + (b.done ? 'done' : 'busy');
+		pill.textContent = b.done ? 'Flashed' : 'Working (code ' + b.opcode + ')';
+		r.insertCell().append(pill);
+	}
+}
+refresh();
+setInterval(refresh, 700);
+</script>
+</body>
+</html>
