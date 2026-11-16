@@ -8,11 +8,10 @@ works when the router won't boot, or when you can't reach its web page.
 It is one program per system with nothing to install. It opens in your web
 browser, in the AlphaWRT look.
 
-> **Not yet tested on a router.** The protocol was worked out from Skyworth's
-> tool and checked against how these bootloaders work, and the sending side is
-> tested, but no router has been flashed with Rescue yet. If you try it,
-> please report what happened in a
-> [GitHub issue](https://github.com/idiazraz/gn630v-alphawrt/issues), working
+> **Tested on a GN630V** by a user, thanks @civ019 (see
+> [issue #1](https://github.com/idiazraz/alphawrt-rescue/issues/1)). Not tried
+> on other Skyworth models yet. If you try it, please report what happened in a
+> [GitHub issue](https://github.com/idiazraz/alphawrt-rescue/issues), working
 > or not.
 
 ## Do you need it?
@@ -118,6 +117,9 @@ quits.
    router gets a complete copy whenever it starts listening.
 4. **Turn the router on.** Its bootloader only listens for a few seconds
    after power-on. When it picks up the firmware, its lights change.
+   If nothing happens, turn it off and straight back on. On a GN630V, all
+   lights except 2.4G and 5G come on while it takes the file, and they all
+   start blinking when the flash is done.
 5. **Wait.** The router collects the whole file, checks it and writes it to
    flash. Large files take a few minutes. When it reports back, it appears
    under **Routers** as **Flashed**. If the reports can't reach your computer,
@@ -140,9 +142,11 @@ set one. Set your computer's port back to automatic (DHCP).
   router is off and you have no switch: it clears when the link comes up.
 - **"This file has no tclinux header."** For AlphaWRT on a GN630V you picked
   the wrong file: use the `tclinux-factory.bin`.
-- **The router boots but still shows `SKYMESH-…` Wi-Fi.** It is running the
-  stock firmware. Install AlphaWRT from the stock web page as in the
-  install guide.
+- **The router boots but still shows `SKYMESH-…` Wi-Fi.** Hold the reset
+  button for about 30 seconds, and again if nothing happens. If it then
+  sticks with the LAN and power lights flashing, turn it off and on. If it
+  still comes up as `SKYMESH-…`, it is running the stock firmware: install
+  AlphaWRT from the stock web page as in the install guide.
 
 ## Without the browser
 

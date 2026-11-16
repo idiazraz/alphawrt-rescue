@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Confirmed working on a GN630V (thanks to the user in #1). The README drops the "not yet tested" warning and adds their tips: power-cycle if the router doesn't take the file, what the lights show while flashing, and holding reset if it still shows `SKYMESH-…` after.
+
 ## 0.1.0 (2026-11-10, test release)
 
 ### Added
