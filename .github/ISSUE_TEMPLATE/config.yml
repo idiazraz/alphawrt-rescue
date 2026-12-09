@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GN630V firmware issues
+    url: https://github.com/idiazraz/gn630v-alphawrt/issues
+    about: Issues with AlphaWRT firmware on the Skyworth GN630V
+  - name: SK-G7220 firmware issues
+    url: https://github.com/idiazraz/alphawrt-sk-g7220/issues
+    about: Issues with AlphaWRT firmware on the Skyworth SK-G7220

@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a problem flashing a router with AlphaWRT Rescue
+labels: ["bug"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Router model
+      placeholder: "e.g. Skyworth GN630V AX3000 (white)"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Computer OS and Ethernet adapter
+      placeholder: "e.g. Windows 11, USB-C Gigabit Ethernet adapter"
+    validations:
+      required: true
+
+  - type: input
+    id: image
+    attributes:
+      label: Rescue version and firmware file used
+      placeholder: "e.g. Rescue v0.1.0, alphawrt-0.5.1-gn630v-tclinux-factory.bin"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened (including router LED behaviour)?
+      description: Did Rescue detect the router, which LEDs lit up or blinked, and what happened after power cycling?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal / Rescue output
+      render: text
