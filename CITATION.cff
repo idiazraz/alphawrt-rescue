@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "alphawrt-rescue"
+abstract: "Reflash Skyworth routers from the bootloader over the network (multicast upgrade). Linux, macOS, Windows."
+type: software
+authors:
+  - alias: idiazraz
+repository-code: "https://github.com/idiazraz/alphawrt-rescue"
+license: GPL-2.0

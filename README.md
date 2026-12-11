@@ -1,5 +1,7 @@
 # AlphaWRT Rescue
 
+[![CI](https://github.com/idiazraz/alphawrt-rescue/actions/workflows/ci.yml/badge.svg)](https://github.com/idiazraz/alphawrt-rescue/actions/workflows/ci.yml) [![CodeQL](https://github.com/idiazraz/alphawrt-rescue/actions/workflows/codeql.yml/badge.svg)](https://github.com/idiazraz/alphawrt-rescue/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/idiazraz/alphawrt-rescue/badge)](https://scorecard.dev/viewer/?uri=github.com/idiazraz/alphawrt-rescue) [![License](https://img.shields.io/github/license/idiazraz/alphawrt-rescue)](LICENSE) [![Release](https://img.shields.io/github/v/release/idiazraz/alphawrt-rescue?include_prereleases&sort=semver)](https://github.com/idiazraz/alphawrt-rescue/releases)
+
 Reflash a Skyworth router from its bootloader, over a network cable, from
 Linux, macOS or Windows. It speaks the multicast upgrade built into Skyworth's
 bootloaders, the same one Skyworth's own Windows upgrade tool uses, so it
@@ -175,3 +177,11 @@ packet format. [PROTOCOL.md](PROTOCOL.md) describes the protocol.
 
 GPL-2.0-only. AlphaWRT Rescue is independent software, not made by or
 affiliated with Skyworth, and does not contain any of Skyworth's code.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
