@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- **Signed releases.** Each release now has a `SHA256SUMS.sig` signed with the AlphaWRT release key, so you can check that a download is an official image (see "Check that a download is official" in the README).
+
 ### Changed
 - Confirmed working on a GN630V (thanks to the user in #1). The README drops the "not yet tested" warning and adds their tips: power-cycle if the router doesn't take the file, what the lights show while flashing, and holding reset if it still shows `SKYMESH-…` after.
 

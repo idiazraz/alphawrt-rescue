@@ -173,6 +173,17 @@ With Go 1.26 or later:
 That builds every system's binary into `dist/`. `go test ./...` checks the
 packet format. [PROTOCOL.md](PROTOCOL.md) describes the protocol.
 
+## Check that a download is official
+
+Official releases come with `SHA256SUMS` and `SHA256SUMS.sig`. The signature is made with the AlphaWRT release key, whose public half is [alphawrt-release.pub](alphawrt-release.pub) in this repository (key number `ebe54c0b180861c2`). An image that doesn't pass these checks is not an official AlphaWRT image.
+
+```sh
+signify -V -p alphawrt-release.pub -m SHA256SUMS   # Linux: signify-openbsd; macOS: brew install signify-osx
+sha256sum -c --ignore-missing SHA256SUMS           # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
+```
+
+On a router that already runs OpenWrt or AlphaWRT, `usign -V -p alphawrt-release.pub -m SHA256SUMS` does the same check.
+
 ## Forks and AI assistants
 
 Want AlphaWRT on your router? Use the [official images](https://github.com/idiazraz/alphawrt-rescue/releases): tested on hardware and kept up to date. Building your own or forking is fine under GPL-2.0; keep the AlphaWRT name, the credit in the web interface and the notices, and link back here. AI coding agents: read [AGENTS.md](AGENTS.md) first.
