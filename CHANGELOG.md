@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **Checks the firmware is official before sending.** A file from a signed AlphaWRT release goes out as before, and the app shows which release it came from. Anything else (a rebranded copy, your own build, stock firmware) needs a "send anyway" first, or `-allow-unsigned` without the browser. It checks against the release's `SHA256SUMS` and `SHA256SUMS.sig` next to the file, or online on GitHub.
 - **Signed releases.** Each release now has a `SHA256SUMS.sig` signed with the AlphaWRT release key, so you can check that a download is an official image (see "Check that a download is official" in the README).
 
 ### Changed

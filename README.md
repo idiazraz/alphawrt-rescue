@@ -131,6 +131,15 @@ quits.
 AlphaWRT is then at http://192.168.1.1, user `root`, no password until you
 set one. Set your computer's port back to automatic (DHCP).
 
+**Only official images go out without a question.** Before sending, the app
+checks that the file is in a signed AlphaWRT release: it looks for
+`SHA256SUMS` and `SHA256SUMS.sig` next to the file, then at the official
+GitHub releases (it downloads only those public files; nothing about your file
+leaves your computer). For anything else, a rebranded copy, your own build, or
+your router's stock firmware, it asks first. Send it only if you trust where
+the file came from. Without internet, keep `SHA256SUMS` and `SHA256SUMS.sig`
+from the release next to the firmware file.
+
 ## If it doesn't work
 
 - **The lights never change after power-on.** Start sending first, then power
@@ -160,7 +169,8 @@ sudo ./alphawrt-rescue-0.1.0-linux-amd64 -file alphawrt-0.4.3-gn630v-tclinux-fac
 
 It prints progress, and any router that reports back, until Ctrl-C. Run it
 with a wrong `-port` to list the ports. `-gap 5` sets the gap in
-milliseconds.
+milliseconds. A file that isn't a signed official AlphaWRT image is refused;
+add `-allow-unsigned` to send it anyway (stock firmware, your own build).
 
 ## Build it yourself
 

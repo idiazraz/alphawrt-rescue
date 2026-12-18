@@ -90,19 +90,20 @@ type Box struct {
 }
 
 type State struct {
-	Running  bool    `json:"running"`
-	File     string  `json:"file"`
-	Size     int     `json:"size"`
-	Blocks   int     `json:"blocks"`
-	Block    int     `json:"block"`
-	Pass     int     `json:"pass"`
-	Iface    string  `json:"iface"`
-	GapMs    float64 `json:"gapMs"`
-	Link     string  `json:"link"`     // "" when sending fine, else why not
-	Listen   string  `json:"listen"`   // "" when replies can be heard, else why not
-	Warning  string  `json:"warning"`
-	Boxes    []Box   `json:"boxes"`
-	Started  int64   `json:"started"`
+	Running bool    `json:"running"`
+	File    string  `json:"file"`
+	Size    int     `json:"size"`
+	Blocks  int     `json:"blocks"`
+	Block   int     `json:"block"`
+	Pass    int     `json:"pass"`
+	Iface   string  `json:"iface"`
+	GapMs   float64 `json:"gapMs"`
+	Link    string  `json:"link"`   // "" when sending fine, else why not
+	Listen  string  `json:"listen"` // "" when replies can be heard, else why not
+	Warning string  `json:"warning"`
+	Signed  string  `json:"signed"` // where the official copy was found; "" when not checked or not official
+	Boxes   []Box   `json:"boxes"`
+	Started int64   `json:"started"`
 }
 
 type Blaster struct {
@@ -132,7 +133,7 @@ func (b *Blaster) State() State {
 }
 
 // Start sends data round and round on iface until Stop.
-func (b *Blaster) Start(name string, data []byte, iface string, gap time.Duration) error {
+func (b *Blaster) Start(name string, data []byte, iface string, gap time.Duration, signed string) error {
 	if len(data) == 0 {
 		return fmt.Errorf("the firmware file is empty")
 	}
@@ -150,7 +151,7 @@ func (b *Blaster) Start(name string, data []byte, iface string, gap time.Duratio
 		warn = "This file has no tclinux (HDR2) header. For AlphaWRT on a GN630V use the *-tclinux-factory.bin, never the sysupgrade.bin. Other Skyworth models: use their stock firmware file."
 	}
 	b.st = State{Running: true, File: name, Size: len(data), Blocks: totalBlocks(len(data)),
-		Iface: iface, GapMs: float64(gap.Microseconds()) / 1000, Warning: warn,
+		Iface: iface, GapMs: float64(gap.Microseconds()) / 1000, Warning: warn, Signed: signed,
 		Listen: b.st.Listen, Started: time.Now().Unix()}
 	b.boxes = map[string]*Box{}
 	b.stop = make(chan struct{})
