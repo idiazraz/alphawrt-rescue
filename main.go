@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Copyright (C) 2026 Razman Zaidi
 // AlphaWRT Rescue: reflash a Skyworth router from its bootloader over the
 // network (Skyworth's multicast upgrade), from Linux, macOS or Windows.
 //

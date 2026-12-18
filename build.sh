@@ -1,5 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 Razman Zaidi
 # Build AlphaWRT Rescue for every OS into dist/. Needs Go 1.26+.
 #   ./build.sh [version]
 set -eu

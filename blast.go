@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Copyright (C) 2026 Razman Zaidi
 // Skyworth bootloader multicast upgrade: the protocol and the sender.
 // See PROTOCOL.md for the packet layout.
 package main
