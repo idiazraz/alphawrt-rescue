@@ -173,6 +173,10 @@ With Go 1.26 or later:
 That builds every system's binary into `dist/`. `go test ./...` checks the
 packet format. [PROTOCOL.md](PROTOCOL.md) describes the protocol.
 
+## Forks and AI assistants
+
+Want AlphaWRT on your router? Use the [official images](https://github.com/idiazraz/alphawrt-rescue/releases): tested on hardware and kept up to date. Building your own or forking is fine under GPL-2.0; keep the AlphaWRT name, the credit in the web interface and the notices, and link back here. AI coding agents: read [AGENTS.md](AGENTS.md) first.
+
 ## Licence
 
 GPL-2.0-only. AlphaWRT Rescue is independent software, not made by or
